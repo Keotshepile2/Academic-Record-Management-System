@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Record Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+       
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Student Record System</h1>
+        </header>
+        
+        <main class="homepage">
+            <!-- ============================================================ -->
+            <!-- HERO SECTION -->
+            <!-- ============================================================ -->
+            <div class="hero-section">
+                <div class="hero-badge">✨ Smart Education Management</div>
+                <h1>Welcome to the <span>Student Record</span> Management System</h1>
+                <p>Streamline academic record management, track student progress, and generate comprehensive reports—all in one secure platform.</p>
+            </div>
+            
+            <!-- ============================================================ -->
+            <!-- STATS SECTION (Static showcase) -->
+            <!-- ============================================================ -->
+            <div class="stats-section">
+                <div class="stat-card">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Students</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">Programmes</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">80+</span>
+                    <span class="stat-label">Modules</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">300+</span>
+                    <span class="stat-label">Enrollments</span>
+                </div>
+            </div>
+            
+            <!-- ============================================================ -->
+            <!-- AUTHENTICATION CARDS -->
+            <!-- ============================================================ -->
+            <div class="auth-container">
+                <!-- Login Card -->
+                <div class="auth-card login-card">
+                    <span class="card-icon">🔐</span>
+                    <h3>Existing Users</h3>
+                    <p>Access your dashboard to manage records, view progress, and generate reports.</p>
+                    
+                    <div class="btn-group">
+                        <a href="login.html?type=student" class="btn btn-primary">🎓 Student Login</a>
+                        <a href="login.html?type=admin" class="btn btn-secondary">👤 Admin Login</a>
+                    </div>
+                </div>
+                
+                <!-- Register Card -->
+                <div class="auth-card register-card">
+                    <span class="card-icon">📝</span>
+                    <h3>New Users</h3>
+                    <p>Create your account today and start managing your academic journey.</p>
+                    <p style="font-size: 0.82rem; color: #95a5a6; margin-bottom: 18px;">Choose between Student or Admin account</p>
+                    <a href="register.html" class="btn btn-success">🚀 Create Account</a>
+                </div>
+            </div>
+            
+            <!-- ============================================================ -->
+            <!-- FEATURES SECTION -->
+            <!-- ============================================================ -->
+            <div class="features-section">
+                <h3 class="section-title">🌟 Key Features</h3>
+                <p class="subtitle">Everything you need to manage academic records efficiently</p>
+                
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <span class="feature-icon">👨‍🎓</span>
+                        <h4>Student Management</h4>
+                        <p>Add, edit, and track student records with comprehensive profiles and academic history.</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <span class="feature-icon">📊</span>
+                        <h4>Academic Analytics</h4>
+                        <p>Visualize student performance with GPA tracking, pass rates, and grade distribution.</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <span class="feature-icon">📄</span>
+                        <h4>Report Generation</h4>
+                        <p>Generate professional PDF reports including result slips, academic records, and transcripts.</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <span class="feature-icon">🔍</span>
+                        <h4>Advanced Search</h4>
+                        <p>Quickly find students, modules, and enrollments with powerful search and filter capabilities.</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <span class="feature-icon">🔒</span>
+                        <h4>Role-Based Access</h4>
+                        <p>Secure faculty-based access control ensures data privacy and proper authorization.</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <span class="feature-icon">📱</span>
+                        <h4>Responsive Design</h4>
+                        <p>Access the system from any device with a fully responsive and modern interface.</p>
+                    </div>
+                </div>
+            </div>
+            
+        </main>
+        
+        <footer>
+            <p>&copy; 2026 Student Record Management System. All rights reserved.</p>
+            <p class="footer-tagline">Built with ❤️ by Keo Keikabile
+
+            </p>
+        </footer>
+    </div>
+    
+    <script>
+        // Clear any potentially corrupted auth data when visiting home page
+        if (window.location.pathname.includes('index.html') || 
+            window.location.pathname === '/' || 
+            window.location.pathname.endsWith('/')) {
+            
+            console.log('🏠 Home page loaded');
+        }
+        
+        // Optional: Animate stats on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const stats = document.querySelectorAll('.stat-number');
+            console.log('📊 Stats loaded:', stats.length);
+        });
+    </script>
+</body>
+</html>

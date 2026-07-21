@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Student Record System</h1>
+            <nav>
+                <span>Welcome, <span id="admin-name">Admin</span></span>
+                <span id="admin-faculty-display" style="font-size: 0.9rem; opacity: 0.8;"></span>
+                <button id="logout-btn" class="btn btn-secondary">Logout</button>
+            </nav>
+        </header>
+        
+        <main class="dashboard">
+            <div class="dashboard-header">
+                <h2>Admin Dashboard</h2>
+            </div>
+            
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" data-tab="students">Manage Students</button>
+                <button class="tab-btn" data-tab="modules">Manage Modules</button>
+                <button class="tab-btn" data-tab="enrollments">Manage Enrollments</button>
+                <button class="tab-btn" data-tab="marks">Manage Marks</button>
+                <button class="tab-btn" data-tab="reports">Generate Reports</button>
+            </div>
+            
+            <div class="tab-content">
+                <!-- ============================================================ -->
+                <!-- STUDENTS TAB -->
+                <!-- ============================================================ -->
+                <div id="students-tab" class="tab-pane active">
+                    <h3>Manage Students</h3>
+                     <div id="faculty-filter-msg" style="display: none; background: #e8f4f8; padding: 10px 15px; border-radius: 6px; margin-bottom: 15px; border-left: 4px solid #3498db;">
+        <strong>🔒 Faculty Restricted View:</strong> <span id="faculty-name-display"></span>
+    </div>
+                    
+                    <div class="search-filter-section">
+                        <div class="search-bar">
+                            <input type="text" id="student-search" placeholder="Search by name, ID, email, or contact..." />
+                            <button id="student-search-btn" class="btn btn-primary">🔍 Search</button>
+                            <button id="clear-search-btn" class="btn btn-secondary">Clear</button>
+                        </div>
+                        
+                        <div class="filter-controls">
+                            <select id="filter-faculty" class="filter-select">
+                                <option value="">All Faculties</option>
+                            </select>
+                            <select id="filter-programme" class="filter-select">
+                                <option value="">All Programmes</option>
+                            </select>
+                            <select id="filter-year" class="filter-select">
+                                <option value="">All Years</option>
+                                <option value="2023">2023</option>
+                                <option value="2024">2024</option>
+                                <option value="2025">2025</option>
+                            </select>
+                            <select id="filter-status" class="filter-select">
+                                <option value="">All Status</option>
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                                <option value="Graduated">Graduated</option>
+                                <option value="Withdrawn">Withdrawn</option>
+                            </select>
+                            <select id="sort-students" class="filter-select">
+                                <option value="Student_ID ASC">Student ID ↑</option>
+                                <option value="Student_ID DESC">Student ID ↓</option>
+                                <option value="Student_Name ASC">Name A-Z</option>
+                                <option value="Student_Name DESC">Name Z-A</option>
+                                <option value="Programme_Name ASC">Programme A-Z</option>
+                                <option value="Year_Enrolled DESC">Year (Newest)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="results-info">
+                            <span id="students-count">Loading...</span>
+                        </div>
+                    </div>
+                    
+                    <button id="add-student-btn" class="btn btn-primary">Add Student</button>
+                    
+                    <div class="form-container" id="add-student-form" style="display: none;">
+                        <h4>Add New Student</h4>
+                        <form id="student-form">
+                            <div class="form-group">
+                                <label for="student-name">Student Name:</label>
+                                <input type="text" id="student-name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="student-dob">Date of Birth:</label>
+                                <input type="date" id="student-dob" name="dateOfBirth" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="student-email">Email Address:</label>
+                                <input type="email" id="student-email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="student-contact">Contact Number:</label>
+                                <input type="text" id="student-contact" name="contactNumber">
+                            </div>
+                            <div class="form-group">
+                                <label for="student-programme">Programme:</label>
+                                <select id="student-programme" name="programme" required>
+                                    <option value="">Select Programme</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="student-year">Year Enrolled:</label>
+                                <input type="number" id="student-year" name="yearEnrolled" min="2020" max="2030" value="2024" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="student-password">Password:</label>
+                                <input type="password" id="student-password" name="password" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Add Student</button>
+                            <button type="button" id="cancel-student-btn" class="btn btn-secondary">Cancel</button>
+                        </form>
+                    </div>
+                    
+                    <div id="students-list" class="table-container">
+                        <!-- Students will be loaded here -->
+                    </div>
+                </div>
+                
+                <!-- ============================================================ -->
+                <!-- MODULES TAB -->
+                <!-- ============================================================ -->
+                <div id="modules-tab" class="tab-pane">
+                    <h3>Manage Modules</h3>
+                    
+                    <div class="search-filter-section">
+                        <div class="search-bar">
+                            <input type="text" id="module-search" placeholder="Search by code, name, or description..." />
+                            <button id="module-search-btn" class="btn btn-primary">🔍 Search</button>
+                            <button id="clear-module-search" class="btn btn-secondary">Clear</button>
+                        </div>
+                        
+                        <div class="filter-controls">
+                            <select id="filter-module-programme" class="filter-select">
+                                <option value="">All Programmes</option>
+                            </select>
+                            <select id="filter-module-year" class="filter-select">
+                                <option value="">All Year Levels</option>
+                                <option value="1">Year 1</option>
+                                <option value="2">Year 2</option>
+                                <option value="3">Year 3</option>
+                                <option value="4">Year 4</option>
+                            </select>
+                            <select id="filter-module-semester" class="filter-select">
+                                <option value="">All Semesters</option>
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+                            </select>
+                            <select id="sort-modules" class="filter-select">
+                                <option value="Module_Code ASC">Code ↑</option>
+                                <option value="Module_Code DESC">Code ↓</option>
+                                <option value="Module_Name ASC">Name A-Z</option>
+                                <option value="Module_Name DESC">Name Z-A</option>
+                                <option value="Credit_Hours DESC">Credits (High-Low)</option>
+                                <option value="Year_Level ASC">Year (Low-High)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="results-info">
+                            <span id="modules-count">Loading modules...</span>
+                        </div>
+                    </div>
+                    
+                    <button id="add-module-btn" class="btn btn-primary">Add Module</button>
+                    
+                    <div class="form-container" id="add-module-form" style="display: none;">
+                        <h4 id="module-form-title">Add New Module</h4>
+                        <form id="module-form">
+                            <div class="form-group">
+                                <label for="module-code">Module Code:</label>
+                                <input type="text" id="module-code" name="moduleCode" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="module-name">Module Name:</label>
+                                <input type="text" id="module-name" name="moduleName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="module-description">Description:</label>
+                                <textarea id="module-description" name="description"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="module-credits">Credit Hours:</label>
+                                <input type="number" id="module-credits" name="creditHours" min="1" max="30" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="module-year">Year Level:</label>
+                                <input type="number" id="module-year" name="yearLevel" min="1" max="5" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="module-semester">Semester Offered:</label>
+                                <select id="module-semester" name="semester">
+                                    <option value="">Select Semester</option>
+                                    <option value="1">Semester 1</option>
+                                    <option value="2">Semester 2</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="module-programme">Programme:</label>
+                                <select id="module-programme" name="programme" required>
+                                    <option value="">Select Programme</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary" id="module-submit-btn">Add Module</button>
+                            <button type="button" id="cancel-module-btn" class="btn btn-secondary">Cancel</button>
+                        </form>
+                    </div>
+                    
+                    <div id="modules-list" class="table-container">
+                        <!-- Modules will be loaded here -->
+                    </div>
+                </div>
+                
+                <!-- ============================================================ -->
+                <!-- ENROLLMENTS TAB -->
+                <!-- ============================================================ -->
+                <div id="enrollments-tab" class="tab-pane">
+                    <h3>Manage Enrollments</h3>
+                    
+                    <!-- Statistics Cards -->
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <div class="stat-icon">📚</div>
+                            <div class="stat-info">
+                                <span class="stat-label">Total Enrollments</span>
+                                <span class="stat-value" id="total-enrollments">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card status-enrolled">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-info">
+                                <span class="stat-label">Enrolled</span>
+                                <span class="stat-value" id="enrolled-count">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card status-completed">
+                            <div class="stat-icon">🎓</div>
+                            <div class="stat-info">
+                                <span class="stat-label">Completed</span>
+                                <span class="stat-value" id="completed-count">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card status-withdrawn">
+                            <div class="stat-icon">⚠️</div>
+                            <div class="stat-info">
+                                <span class="stat-label">Withdrawn</span>
+                                <span class="stat-value" id="withdrawn-count">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📊</div>
+                            <div class="stat-info">
+                                <span class="stat-label">Avg Marks</span>
+                                <span class="stat-value" id="avg-marks">N/A</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🏆</div>
+                            <div class="stat-info">
+                                <span class="stat-label">Pass Rate</span>
+                                <span class="stat-value" id="pass-rate">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Search and Filter Section -->
+                    <div class="search-filter-section">
+                        <div class="search-bar">
+                            <input type="text" id="enrollment-search" placeholder="Search by student, module, or ID..." />
+                            <button id="enrollment-search-btn" class="btn btn-primary">🔍 Search</button>
+                            <button id="clear-enrollment-search" class="btn btn-secondary">Clear</button>
+                        </div>
+                        
+                        <div class="filter-controls">
+                            <select id="filter-enrollment-programme" class="filter-select">
+                                <option value="">All Programmes</option>
+                            </select>
+                            <select id="filter-enrollment-semester" class="filter-select">
+                                <option value="">All Semesters</option>
+                            </select>
+                            <select id="filter-enrollment-status" class="filter-select">
+                                <option value="">All Status</option>
+                                <option value="Enrolled">Enrolled</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Withdrawn">Withdrawn</option>
+                            </select>
+                            <select id="filter-enrollment-grade" class="filter-select">
+                                <option value="">All Grades</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                                <option value="F">F</option>
+                            </select>
+                            <select id="sort-enrollments" class="filter-select">
+                                <option value="Enrollment_ID DESC">Newest First</option>
+                                <option value="Enrollment_ID ASC">Oldest First</option>
+                                <option value="Student_Name ASC">Student A-Z</option>
+                                <option value="Student_Name DESC">Student Z-A</option>
+                                <option value="Module_Name ASC">Module A-Z</option>
+                                <option value="Mark_Obtained DESC">Marks (High-Low)</option>
+                                <option value="Mark_Obtained ASC">Marks (Low-High)</option>
+                                <option value="Status ASC">Status</option>
+                            </select>
+                        </div>
+                        
+                        <div class="results-info">
+                            <span id="enrollments-count">Loading...</span>
+                            <div class="results-actions">
+                                <button id="export-enrollments-btn" class="btn btn-secondary btn-sm">📥 Export CSV</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Bulk Actions -->
+                    <div class="bulk-actions" id="bulk-actions" style="display: none;">
+                        <span id="selected-count">0 selected</span>
+                        <button id="bulk-delete-btn" class="btn btn-danger">🗑️ Delete Selected</button>
+                        <button id="clear-selection-btn" class="btn btn-secondary">Clear Selection</button>
+                    </div>
+                    
+                    <button id="add-enrollment-btn" class="btn btn-primary">Enroll Student</button>
+                    
+                    <div class="form-container" id="add-enrollment-form" style="display: none;">
+                        <h4>Enroll Student in Module</h4>
+                        <form id="enrollment-form">
+                            <div class="form-group">
+                                <label for="enrollment-student">Student:</label>
+                                <select id="enrollment-student" name="studentId" required>
+                                    <option value="">Select Student</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="enrollment-module">Module:</label>
+                                <select id="enrollment-module" name="moduleCode" required>
+                                    <option value="">Select Module</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="enrollment-semester">Semester:</label>
+                                <select id="enrollment-semester" name="semester" required>
+                                    <option value="">Select Semester</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Enroll Student</button>
+                            <button type="button" id="cancel-enrollment-btn" class="btn btn-secondary">Cancel</button>
+                        </form>
+                    </div>
+                    
+                    <div id="enrollments-list" class="table-container">
+                        <!-- Enrollments will be loaded here -->
+                    </div>
+                </div>
+                
+                <!-- ============================================================ -->
+                <!-- MARKS TAB -->
+                <!-- ============================================================ -->
+                <div id="marks-tab" class="tab-pane">
+                    <h3>Manage Marks</h3>
+                    
+                    <div class="search-filter-section">
+                        <div class="search-bar">
+                            <input type="text" id="marks-search" placeholder="Search by student name or module..." />
+                            <button id="marks-search-btn" class="btn btn-primary">🔍 Search</button>
+                            <button id="clear-marks-search" class="btn btn-secondary">Clear</button>
+                        </div>
+                        
+                        <div class="filter-controls">
+                            <select id="filter-marks-programme" class="filter-select">
+                                <option value="">All Programmes</option>
+                            </select>
+                            <select id="filter-marks-semester" class="filter-select">
+                                <option value="">All Semesters</option>
+                            </select>
+                            <select id="filter-marks-grade" class="filter-select">
+                                <option value="">All Grades</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                                <option value="F">F</option>
+                            </select>
+                            <select id="filter-marks-range" class="filter-select">
+                                <option value="">All Marks</option>
+                                <option value="90-100">90-100 (Excellent)</option>
+                                <option value="80-89">80-89 (Very Good)</option>
+                                <option value="70-79">70-79 (Good)</option>
+                                <option value="60-69">60-69 (Satisfactory)</option>
+                                <option value="50-59">50-59 (Pass)</option>
+                                <option value="0-49">0-49 (Fail)</option>
+                            </select>
+                            <select id="sort-marks" class="filter-select">
+                                <option value="Student_Name ASC">Student A-Z</option>
+                                <option value="Student_Name DESC">Student Z-A</option>
+                                <option value="Mark_Obtained DESC">Marks (High-Low)</option>
+                                <option value="Mark_Obtained ASC">Marks (Low-High)</option>
+                                <option value="Module_Name ASC">Module A-Z</option>
+                            </select>
+                        </div>
+                        
+                        <div class="results-info">
+                            <span id="marks-count">Loading...</span>
+                        </div>
+                    </div>
+                    
+                    <button id="add-mark-btn" class="btn btn-primary">Enter Marks</button>
+                    
+                    <div class="form-container" id="add-mark-form" style="display: none;">
+                        <h4>Enter Marks</h4>
+                        <form id="mark-form">
+                            <div class="form-group">
+                                <label for="mark-enrollment">Select Enrollment:</label>
+                                <select id="mark-enrollment" name="enrollmentId" required>
+                                    <option value="">Select Enrollment</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="mark-value">Marks (0-100):</label>
+                                <input type="number" id="mark-value" name="marks" min="0" max="100" step="0.1" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Marks</button>
+                            <button type="button" id="cancel-mark-btn" class="btn btn-secondary">Cancel</button>
+                        </form>
+                    </div>
+                    
+                    <div id="marks-list" class="table-container">
+                        <!-- Marks will be loaded here -->
+                    </div>
+                </div>
+                
+                <!-- ============================================================ -->
+                <!-- REPORTS TAB -->
+                <!-- ============================================================ -->
+                <div id="reports-tab" class="tab-pane">
+                    <h3>Generate Reports</h3>
+                    
+                    <div class="report-options">
+                        <!-- Searchable Student Dropdown -->
+                        <div class="form-group">
+                            <label for="report-student-search">Search & Select Student:</label>
+                            <div class="searchable-select-container">
+                                <input type="text" 
+                                       id="report-student-search" 
+                                       class="searchable-select-input" 
+                                       placeholder="Type student name or ID to search..." 
+                                       autocomplete="off">
+                                <div id="report-student-dropdown" class="searchable-select-dropdown">
+                                    <div class="dropdown-loading">Loading students...</div>
+                                </div>
+                                <input type="hidden" id="report-student-id" value="">
+                                <div id="selected-student-display" class="selected-student-display" style="display: none;">
+                                    <span id="selected-student-name"></span>
+                                    <span id="selected-student-id" class="student-id-tag"></span>
+                                    <button type="button" id="clear-selected-student" class="clear-selection-btn">×</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group" id="semester-selection">
+                            <label for="report-semester">Select Semester (for Result Slip):</label>
+                            <select id="report-semester" class="filter-select">
+                                <option value="">Select Semester</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group" id="year-selection">
+                            <label for="report-year">Select Academic Year (for Academic Record):</label>
+                            <input type="number" id="report-year" min="2020" max="2030" value="2024" class="filter-select">
+                        </div>
+                        
+                        <div class="report-buttons">
+                            <button id="semester-report-btn" class="btn btn-primary" disabled>
+                                📄 Semester Result Slip (PDF)
+                            </button>
+                            <button id="academic-record-btn" class="btn btn-primary" disabled>
+                                📊 Academic Record (PDF)
+                            </button>
+                            <button id="transcript-btn" class="btn btn-primary" disabled>
+                                📜 Full Transcript (PDF)
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="report-result" class="report-result">
+                        <!-- Reports will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/admin.js"></script>
+</body>
+</html>
